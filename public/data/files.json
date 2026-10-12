@@ -70,5 +70,29 @@
     "size": 276702,
     "dueAt": "2026-12-13 23:59",
     "category": "文档"
+  },
+  {
+    "name": "讲座选听记录单.pdf",
+    "relativePath": "讲座选听记录单.pdf",
+    "extension": "pdf",
+    "size": 90094,
+    "dueAt": "2030-10-10 23:59",
+    "category": "文档"
+  },
+  {
+    "name": "研究生讲座记录单.pdf",
+    "relativePath": "研究生讲座记录单.pdf",
+    "extension": "pdf",
+    "size": 151790,
+    "dueAt": "2030-10-10 23:59",
+    "category": "文档"
+  },
+  {
+    "name": "S6062党支部入党申请人量化考核细则（试行）(3).pdf",
+    "relativePath": "S6062党支部入党申请人量化考核细则（试行）(3).pdf",
+    "extension": "pdf",
+    "size": 476624,
+    "dueAt": "2030-10-10 23:59",
+    "category": "文档"
   }
 ]

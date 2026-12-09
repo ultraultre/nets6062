@@ -1,0 +1,100 @@
+{
+  "news": [
+    {
+      "id": "news-1",
+      "title": "习近平出席中国文联十二大、中国作协十一大开幕式并发表重要讲话",
+      "date": "2026-12-08",
+      "source": "学习强国·求是网",
+      "image": "news-1.jpg",
+      "excerpt": "中国文学艺术界联合会第十二次全国代表大会、中国作家协会第十一次全国代表大会8日上午在北京人民大会堂开幕。习近平出席大会并发表重要讲话，强调坚定文化自信、守正创新，不断开创文艺事业繁荣发展新局面。",
+      "url": "https://www.qstheory.cn/20261208/95861973af9b4e02b4c5d780b8b4267b/c.html"
+    },
+    {
+      "id": "news-2",
+      "title": "习近平会见波兰总理图斯克",
+      "date": "2026-12-08",
+      "source": "学习强国·求是网",
+      "image": "news-2.jpg",
+      "excerpt": "习近平会见波兰总理图斯克，就深化中波全面战略伙伴关系、推动双边务实合作与人文交流交换意见，共同维护多边主义与国际公平正义。",
+      "url": "https://www.qstheory.cn/20261208/b0c373b08d4a429a844721218af32b3b/c.html"
+    },
+    {
+      "id": "news-3",
+      "title": "使互联网成为思想引领、道德培育、文化传承的重要阵地",
+      "date": "2026-11-30",
+      "source": "学习强国·《求是》2026/23",
+      "image": "news-3.jpg",
+      "excerpt": "网络生态治理是网络强国建设的重要任务，事关国家发展和安全，事关人民群众切身利益。党的十八大以来，我们坚持系统治理、依法治理、综合治理、源头治理，不断壮大网上主流价值、主流舆论、主流文化，网络生态总体向上向好。",
+      "url": "https://www.qstheory.cn/20261129/0d1d62b163854c30a83130ce6cb6bb6e/c.html"
+    },
+    {
+      "id": "news-4",
+      "title": "《求是》杂志编辑部：持续营造风清气正的网络生态",
+      "date": "2026-11-30",
+      "source": "学习强国·求是网",
+      "image": "news-4.jpg",
+      "excerpt": "网络空间天朗气清、生态良好，符合人民利益；网络空间乌烟瘴气、生态恶化，不符合人民利益。只有树立生态治理意识，把内容、技术、安全、法治贯通起来，才能真正把纷繁多变的网络空间管好治好。",
+      "url": "https://www.qstheory.cn/20261129/ee80ca920a344131bba3d703e838f33d/c.html"
+    },
+    {
+      "id": "news-5",
+      "title": "以网络生态治理更好服务国家造福人民",
+      "date": "2026-11-29",
+      "source": "学习强国·求是网",
+      "image": "news-5.jpg",
+      "excerpt": "坚持党的领导，落实党管互联网原则；坚持人民至上，顺应群众愿望和期待；坚持守正创新，科学把握互联网发展规律。把互联网打造成造福社会、服务人民的新空间。",
+      "url": "https://www.qstheory.cn/20261129/d5270e0950184b6a9f5d165a69e3c948/c.html"
+    },
+    {
+      "id": "news-6",
+      "title": "全面加强学校党建工作",
+      "date": "2026-12-01",
+      "source": "学习强国·《求是》2026/23",
+      "image": "news-6.jpg",
+      "excerpt": "学校党的建设是新时代党的建设新的伟大工程的重要组成部分，关乎中国特色社会主义事业后继有人、薪火相传。要深入学习贯彻习近平党建思想，全面加强学校党建工作，加快建设教育强国。",
+      "url": "https://www.qstheory.cn/20261129/904c576d7f424e1d919be63814fbfc2a/c.html"
+    }
+  ],
+  "journals": [
+    {
+      "id": "qiushi",
+      "name": "求是",
+      "subtitle": "中共中央机关刊",
+      "issue": "2026年第6期",
+      "image": "qiushi.jpg",
+      "url": "https://www.qstheory.cn/20260314/6388282d237e4bf2bdaec2535f435719/c.html"
+    },
+    {
+      "id": "hongqiwengao",
+      "name": "红旗文稿",
+      "subtitle": "求是杂志社主管主办",
+      "issue": "2026年第22期",
+      "image": "hongqiwengao.jpg",
+      "url": "https://www.qstheory.cn/20261126/19b6a837698c4251b98369145dede7a6/c.html"
+    },
+    {
+      "id": "banyuetan",
+      "name": "半月谈",
+      "subtitle": "新华社主办重要党刊",
+      "issue": "2025年第5期",
+      "image": "banyuetan.jpg",
+      "url": "http://www.banyuetan.org/"
+    },
+    {
+      "id": "dangjian",
+      "name": "党建",
+      "subtitle": "中宣部主管全国性党刊",
+      "issue": "2026年第7期",
+      "image": "dangjian.jpg",
+      "url": "https://www.dangjian.cn/spxw/2026/07/20/detail_202601047827350.html"
+    },
+    {
+      "id": "renminluntan",
+      "name": "人民论坛",
+      "subtitle": "人民日报社主管",
+      "issue": "2026年第22期",
+      "image": "renminluntan.jpg",
+      "url": "https://www.rmlt.com.cn/magazine/A/2026/1242/"
+    }
+  ]
+}

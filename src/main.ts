@@ -1,16 +1,16 @@
 import './styles.css';
-import type { DownloadFile, Floor, Graph, Notice, Room, SharedTool, Todo } from './types';
+import type { DownloadFile, Floor, Graph, Notice, PartyData, Room, SharedTool, Todo } from './types';
 import { assetUrl, escapeHtml as h, humanSize } from './utils/paths';
 import { isExpired, parseDeadline, partitionFiles, todoStatus } from './utils/deadlines.js';
 import { floorAt, parseRoomId, routeForRooms, searchRooms, segmentRoute, toSvgPoint, type Route } from './navigation/core';
 
-type Page = 'home' | 'notices' | 'files' | 'map' | 'todos' | 'todo' | 'tools';
+type Page = 'home' | 'notices' | 'files' | 'map' | 'todos' | 'todo' | 'tools' | 'party';
 const app = document.querySelector<HTMLDivElement>('#app')!;
-const state: { page: Page; floor: number; zoom: number; start: string; end: string; route: Route | null; noticeQuery: string; fileQuery: string; fileCategory: string; noticeId: string | null; noticeError: string | null; fileError: string | null; todoError: string | null; toolsError: string | null } = {
-  page: 'home', floor: 1, zoom: 1, start: '', end: '', route: null, noticeQuery: '', fileQuery: '', fileCategory: '全部', noticeId: null, noticeError: null, fileError: null, todoError: null, toolsError: null,
+const state: { page: Page; floor: number; zoom: number; start: string; end: string; route: Route | null; noticeQuery: string; fileQuery: string; fileCategory: string; noticeId: string | null; noticeError: string | null; fileError: string | null; todoError: string | null; toolsError: string | null; partyError: string | null } = {
+  page: 'home', floor: 1, zoom: 1, start: '', end: '', route: null, noticeQuery: '', fileQuery: '', fileCategory: '全部', noticeId: null, noticeError: null, fileError: null, todoError: null, toolsError: null, partyError: null,
 };
-let notices: Notice[] = [], todos: Todo[] = [], sharedTools: SharedTool[] = [], files: DownloadFile[] = [], rooms: Room[] = [], floors: Floor[] = [], graph: Graph = { version: 1, nodes: [], edges: [] };
-const pathMap: Record<string, Page> = { home: 'home', notices: 'notices', files: 'files', map: 'map', todos: 'todos', todo: 'todo', tools: 'tools' };
+let notices: Notice[] = [], todos: Todo[] = [], sharedTools: SharedTool[] = [], files: DownloadFile[] = [], rooms: Room[] = [], floors: Floor[] = [], graph: Graph = { version: 1, nodes: [], edges: [] }, partyData: PartyData = { news: [], journals: [] };
+const pathMap: Record<string, Page> = { home: 'home', notices: 'notices', files: 'files', map: 'map', todos: 'todos', todo: 'todo', tools: 'tools', party: 'party' };
 
 async function json<T>(path: string): Promise<T> {
   const response = await fetch(assetUrl(path), { cache: 'no-cache' });
@@ -23,8 +23,8 @@ function setPage(page: Page) { location.hash = page; state.page = page; state.no
 function icon(ext: string) { return ({ pdf: 'PDF', doc: 'DOC', docx: 'DOC', xls: 'XLS', xlsx: 'XLS', ppt: 'PPT', pptx: 'PPT', zip: 'ZIP' } as Record<string, string>)[ext] || ext.slice(0, 4).toUpperCase(); }
 
 function layout(content: string) {
-  const nav: [Page, string][] = [['home', '首页'], ['todos', '待办清单'], ['notices', '通知公告'], ['tools', '工具分享'], ['files', '文件下载'], ['map', '躬行楼导航']];
-  app.innerHTML = `<header class="site-header"><div class="header-inner"><a class="brand" href="#home" aria-label="班级信息服务平台首页"><span class="brand-mark">班</span><span><strong>班级信息服务平台</strong><small>早上中午晚上凌晨好~ (｡•ᴗ•｡)</small></span></a><nav class="nav" aria-label="主导航">${nav.map(([id, label]) => `<a href="#${id}" class="${state.page === id || (state.page === 'todo' && id === 'todos') ? 'active' : ''}" ${state.page === id || (state.page === 'todo' && id === 'todos') ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav><button class="theme-button" id="theme-toggle" aria-label="切换明暗模式">◐</button></div></header><main>${content}</main><footer class="footer"><div class="footer-inner"><div><strong>班级信息服务平台</strong><p>摸鱼中。。。 ( ´ ▽ ｀ )ﾉ</p></div><p>待办 · 通知 · 工具 · 文件 · 地图</p></div></footer>`;
+  const nav: [Page, string][] = [['home', '首页'], ['party', '党建专栏'], ['todos', '待办清单'], ['notices', '通知公告'], ['tools', '工具分享'], ['files', '文件下载'], ['map', '躬行楼导航']];
+  app.innerHTML = `<header class="site-header"><div class="header-inner"><a class="brand" href="#home" aria-label="班级信息服务平台首页"><span class="brand-mark">班</span><span><strong>班级信息服务平台</strong><small>早上中午晚上凌晨好~ (｡•ᴗ•｡)</small></span></a><nav class="nav" aria-label="主导航">${nav.map(([id, label]) => `<a href="#${id}" class="${state.page === id || (state.page === 'todo' && id === 'todos') ? 'active' : ''}" ${state.page === id || (state.page === 'todo' && id === 'todos') ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav><button class="theme-button" id="theme-toggle" aria-label="切换明暗模式">◐</button></div></header><main>${content}</main><footer class="footer"><div class="footer-inner"><div><strong>班级信息服务平台</strong><p>摸鱼中。。。 ( ´ ▽ ｀ )ﾉ</p></div><p>党建 · 待办 · 通知 · 工具 · 文件 · 地图</p></div></footer>`;
   document.querySelector('#theme-toggle')?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next; localStorage.setItem('theme', next);
@@ -195,7 +195,35 @@ async function exportMap() {
   }, 'image/png');
 }
 
-function render() { state.page = currentPage(); if (state.page === 'notices') noticesPage(); else if (state.page === 'todos') todosPage(); else if (state.page === 'todo') todoDetailPage(); else if (state.page === 'tools') toolsPage(); else if (state.page === 'files') filesPage(); else if (state.page === 'map') mapPage(); else home(); }
+function partyNewsCard(item: PartyData['news'][number]) {
+  const safeUrl = toolUrl(item.url);
+  return `<a class="party-news-card" href="${h(safeUrl || '#')}" target="_blank" rel="noopener noreferrer">
+    <div class="party-news-img"><img src="${assetUrl(`party/${item.image}`)}" alt="${h(item.title)}" loading="lazy" /></div>
+    <div class="party-news-body"><span class="party-meta">${h(item.source)} · ${h(item.date)}</span><h3>${h(item.title)}</h3><p>${h(item.excerpt)}</p><span class="party-read">阅读全文 ↗</span></div>
+  </a>`;
+}
+
+function partyJournalCard(j: PartyData['journals'][number]) {
+  const safeUrl = toolUrl(j.url);
+  return `<a class="journal-card" href="${h(safeUrl || '#')}" target="_blank" rel="noopener noreferrer">
+    <div class="journal-cover"><img src="${assetUrl(`party/${j.image}`)}" alt="${h(j.name)}${h(j.issue)}封面" loading="lazy" /></div>
+    <div class="journal-info"><span class="journal-issue">${h(j.issue)}</span><h3>${h(j.name)}</h3><p>${h(j.subtitle)}</p><span class="journal-open">查看期刊 ↗</span></div>
+  </a>`;
+}
+
+function partyPage() {
+  layout(`<div class="container content-page party-page">
+    ${pageHead('PARTY COLUMN', '党建专栏', '学习强国新闻节选与重点党刊封面，点击图片即可跳转原文阅读。')}
+    <section class="party-section"><div class="section-title"><div><h2>学习强国 · 新闻节选</h2><p class="section-note">来源：学习强国 / 求是网等权威平台</p></div></div>
+    ${state.partyError ? empty(h(state.partyError)) : partyData.news.length ? `<div class="party-news-grid">${partyData.news.map(partyNewsCard).join('')}</div>` : empty('暂无新闻节选')}
+    </section>
+    <section class="party-section"><div class="section-title"><div><h2>重点党刊 · 封面速览</h2><p class="section-note">求是 · 红旗文稿 · 半月谈 · 党建 · 人民论坛</p></div></div>
+    ${state.partyError ? empty(h(state.partyError)) : partyData.journals.length ? `<div class="journal-grid">${partyData.journals.map(partyJournalCard).join('')}</div>` : empty('暂无期刊封面')}
+    </section>
+  </div>`);
+}
+
+function render() { state.page = currentPage(); if (state.page === 'notices') noticesPage(); else if (state.page === 'todos') todosPage(); else if (state.page === 'todo') todoDetailPage(); else if (state.page === 'tools') toolsPage(); else if (state.page === 'files') filesPage(); else if (state.page === 'map') mapPage(); else if (state.page === 'party') partyPage(); else home(); }
 
 document.addEventListener('click', e => {
   const target = e.target as HTMLElement;
@@ -217,7 +245,7 @@ window.addEventListener('hashchange', render);
 document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
 
 async function init() {
-  const results = await Promise.allSettled([json<Notice[]>('data/notices.json'), json<DownloadFile[]>('data/files.json'), json<Room[]>('data/rooms.json'), json<Floor[]>('data/floors.json'), json<Graph>('data/graph.json'), json<Todo[]>('data/todos.json'), json<SharedTool[]>('data/tools.json')]);
+  const results = await Promise.allSettled([json<Notice[]>('data/notices.json'), json<DownloadFile[]>('data/files.json'), json<Room[]>('data/rooms.json'), json<Floor[]>('data/floors.json'), json<Graph>('data/graph.json'), json<Todo[]>('data/todos.json'), json<SharedTool[]>('data/tools.json'), json<PartyData>('data/party.json')]);
   if (results[0].status === 'fulfilled') notices = results[0].value;
   if (results[1].status === 'fulfilled') files = results[1].value;
   if (results[2].status === 'fulfilled') rooms = results[2].value;
@@ -225,10 +253,12 @@ async function init() {
   if (results[4].status === 'fulfilled') graph = results[4].value;
   if (results[5].status === 'fulfilled') todos = results[5].value;
   if (results[6].status === 'fulfilled') sharedTools = results[6].value;
+  if (results[7].status === 'fulfilled') partyData = results[7].value;
   if (results[0].status === 'rejected') state.noticeError = String(results[0].reason);
   if (results[1].status === 'rejected') state.fileError = String(results[1].reason);
   if (results[5].status === 'rejected') state.todoError = String(results[5].reason);
   if (results[6].status === 'rejected') state.toolsError = String(results[6].reason);
+  if (results[7].status === 'rejected') state.partyError = String(results[7].reason);
   render();
   let signature = deadlineSignature();
   let timer: ReturnType<typeof setTimeout>;

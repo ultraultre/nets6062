@@ -1,6 +1,6 @@
 # 班级信息服务平台
 
-一个完全静态、移动端优先的中文班级网站：通知公告、公开文件下载，以及基于真实 PDF 的躬行楼六层地图与房间定位。项目采用 Vite、TypeScript、原生 DOM/CSS/SVG、JSON、Vitest。生产站点无需服务器、数据库、地图 API、外部字体或 CDN。
+一个完全静态、移动端优先的中文班级网站：通知公告、党建专栏、公开文件下载，以及基于真实 PDF 的躬行楼六层地图与房间定位。项目采用 Vite、TypeScript、原生 DOM/CSS/SVG、JSON、Vitest。生产站点无需服务器、数据库、地图 API、外部字体或 CDN。
 
 ## 当前数据状态
 
@@ -72,6 +72,42 @@ npm run preview
 
 静态站点本身没有在线管理后台，修改数据只会在发布新版本后对所有访客生效。运行开发或构建命令时会检查这三个文件的 JSON 格式、ID 唯一性及待办起止时间。
 
+### 党建专栏
+
+编辑 `public/data/party.json`，包含 `news`（学习强国新闻节选）与 `journals`（重点党刊封面）两个数组。
+
+`news` 每项包含 `id`、`title`、`date`（`YYYY-MM-DD`）、`source`、`image`（图片文件名）、`excerpt`（节选摘要）和 `url`（原文链接）。`journals` 每项包含 `id`、`name`、`subtitle`、`issue`、`image` 和 `url`（期刊官网或当期目录链接）。
+
+图片放在 `public/party/`，`image` 只写文件名。卡片整体是一个链接，点击图片或文字都会在新标签页打开对应网页。`url` 只接受 `https://` 或 `http://` 链接。示例：
+
+```json
+{
+  "news": [
+    {
+      "id": "news-1",
+      "title": "新闻标题",
+      "date": "2026-12-08",
+      "source": "学习强国·求是网",
+      "image": "news-1.jpg",
+      "excerpt": "两到三句新闻节选摘要。",
+      "url": "https://www.qstheory.cn/..."
+    }
+  ],
+  "journals": [
+    {
+      "id": "qiushi",
+      "name": "求是",
+      "subtitle": "中共中央机关刊",
+      "issue": "2026年第6期",
+      "image": "qiushi.jpg",
+      "url": "https://www.qstheory.cn/..."
+    }
+  ]
+}
+```
+
+现有封面取自各刊官方渠道（求是网、党建网、人民论坛网、半月谈官网），仅作导航展示用途，版权归原出版单位所有；新闻节选为摘要并保留原文链接。上线前如需使用更长篇幅的正文，请先取得授权。
+
 ### 文件下载
 
 把经确认可公开的文件加入 `document/`，运行 `npm run prepare:data` 或 `npm run build`。脚本递归扫描、保留中文和空格文件名、跳过隐藏/临时文件，把可公开文件复制到 `public/downloads/`，生成 `public/data/files.json`。网页链接逐段 URL 编码，支持 GitHub Pages 项目子路径。
@@ -132,7 +168,8 @@ GitHub Pages 是公开站点，且在中国大陆的访问稳定性可能受网�
 | `src/main.ts` | 页面交互、数据加载、地图与 PNG 导出 |
 | `src/navigation/core.ts` | 房号搜索、最短路、验证门槛与楼层分段 |
 | `src/styles.css` | 响应式界面和深色模式 |
-| `public/data/` | 通知、待办、工具分享、文件索引、房间、楼层和路径图 |
+| `public/data/` | 通知、待办、工具分享、党建专栏、文件索引、房间、楼层和路径图 |
+| `public/party/` | 党建专栏的新闻配图与党刊封面 |
 | `public/maps/` | 从 PDF 生成的六层 WebP 地图 |
 | `scripts/` | 地图处理与文件清单构建 |
 | `tools/editor.html` | 只在本地开发服务器使用的校对工具 |
